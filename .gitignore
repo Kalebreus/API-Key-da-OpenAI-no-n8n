@@ -1,0 +1,10 @@
+# Arquivos locais que podem conter segredos ou dados de execução.
+.env
+.env.*
+.n8n/
+credentials*.json
+exports/
+*.log
+
+# Esta lista não detecta chaves inseridas em arquivos permitidos.
+# Revise cada alteração antes de publicar.
