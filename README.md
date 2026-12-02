@@ -1,6 +1,50 @@
 # API Key da OpenAI no n8n
 
-Esta aula independente explica como obter uma chave da **API da OpenAI** e configurá-la na credencial OpenAI do n8n. Embora o material possa chamar isso de “pegar a chave do ChatGPT”, o que estamos configurando é o acesso programático à API, não o login no aplicativo ChatGPT.
+Projeto executável e aula independente para aprender a usar a **API da OpenAI** e configurar sua credencial no **n8n**. Há uma interface para enviar perguntas, um backend JavaScript, uma demonstração sem chave, uma integração com a API real e dois workflows importáveis no n8n.
+
+Embora a aula use o nome “chave do ChatGPT”, configuramos o acesso programático à API da OpenAI. O login no aplicativo ChatGPT é uma configuração diferente.
+
+## Rodar o projeto
+
+Com **Node.js 22.9 ou superior**, execute:
+
+```sh
+git clone https://github.com/Kalebreus/API-Key-da-OpenAI-no-n8n.git
+cd API-Key-da-OpenAI-no-n8n
+npm start
+```
+
+Abra **http://localhost:3000** e clique em **Enviar pergunta**. O modo padrão é **demonstração**, com respostas locais identificadas como simuladas. Não precisa de chave nem de instalação de dependências.
+
+Para usar IA real na interface, copie `.env.example` para `.env`, configure `APP_MODE=openai`, `OPENAI_API_KEY` e `OPENAI_MODEL`, e reinicie o servidor. A chave fica no backend; o modo real pode gerar cobrança na sua conta da API. Veja o [passo a passo completo](EXECUTAR.md).
+
+| Caminho | Como funciona |
+| --- | --- |
+| Interface em modo demonstração | Navegador → backend → resposta fixa simulada; sem chamadas externas. |
+| Interface em modo OpenAI | Navegador → backend → Responses API; chave no `.env` local. |
+| [Workflow de demonstração](workflows/openai-demonstracao.json) | n8n → simulador local; usa apenas a credencial fictícia `demonstracao-local`. |
+| [Workflow real](workflows/openai-real.json) | n8n → OpenAI; selecione sua credencial no editor e configure o modelo. |
+
+O n8n é opcional para rodar a interface. Para executar os workflows no n8n, siga [EXECUTAR.md](EXECUTAR.md); a configuração da credencial do n8n é independente do `.env` do aplicativo.
+
+Para iniciar **o aplicativo e o editor do n8n juntos**, também há uma opção com Docker Compose:
+
+```sh
+docker compose up --build
+```
+
+Abra o aplicativo em **http://localhost:3000** e o editor em **http://localhost:5678**. Pare uma execução anterior de `npm start` antes de usar essa opção, pois ambos usam a porta `3000`. Na credencial fictícia do workflow de demonstração via Docker, a Base URL é `http://laboratorio:3000/v1`. Veja a configuração completa em [EXECUTAR.md](EXECUTAR.md).
+
+Para conferir o código localmente:
+
+```sh
+npm run check
+npm test
+```
+
+O laboratório foi feito para execução local. Disponibilizar o backend com sua chave para outras pessoas exige autenticação e controles de uso próprios.
+
+## Estudar do básico ao avançado
 
 Comece pelos conceitos deste guia, siga o [roteiro de configuração no n8n](./ROTEIRO-N8N.md) e pratique nos [exercícios com soluções](./EXERCICIOS.md). As [fontes e videoaulas](./RECURSOS.md) permitem conferir as orientações. A documentação foi consultada em **27/11/2026**; nomes de campos e opções podem variar conforme a versão e as permissões da conta.
 
@@ -137,9 +181,16 @@ Use o [modelo de registro](./MODELO-DE-REGISTRO.md) para explicar o projeto util
 | Arquivo | Conteúdo |
 | --- | --- |
 | `README.md` | Conceitos e progressão do estudo. |
+| [EXECUTAR.md](EXECUTAR.md) | Como rodar a interface, ativar a API real e importar os workflows. |
+| [server.js](server.js) | Backend, integração Responses, validação e simulador local. |
+| [public/](public/) | Interface com carregamento, resposta, erros e identificação do modo. |
+| [workflows/](workflows/) | Fluxos importáveis de demonstração e de integração real com OpenAI. |
+| [compose.yaml](compose.yaml) | Aplicativo e editor n8n local em contêineres, com dados do n8n em volume persistente. |
+| [.env.example](.env.example) | Modelo de configuração; copie para um `.env` local. |
+| [test/server.test.js](test/server.test.js) | Testes de integração HTTP e tratamento de falhas, sem chamadas pagas. |
 | [ROTEIRO-N8N.md](./ROTEIRO-N8N.md) | Passo a passo para configurar e experimentar no n8n. |
 | [EXERCICIOS.md](./EXERCICIOS.md) | Exercícios, desafio e soluções. |
 | [RECURSOS.md](./RECURSOS.md) | Documentação e vídeos conferidos. |
 | [MODELO-DE-REGISTRO.md](./MODELO-DE-REGISTRO.md) | Estrutura para documentar sua prática sem publicar segredos. |
 
-**Validação desta versão:** revisão das etapas, referências e links em 27/11/2026. A criação de credencial, a conexão autenticada e a geração com uma conta real não foram executadas na preparação deste material.
+Consulte [VALIDACAO.md](VALIDACAO.md) para saber o que foi executado nos testes e seus limites. A integração com uma conta real da OpenAI exige sua credencial e não foi usada nos testes deste repositório.

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f1">
+    <title>Laboratório OpenAI + n8n</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#pergunta">Ir para a pergunta</a>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Laboratório OpenAI e n8n, início">
+          <span class="brand-mark" aria-hidden="true"><svg class="arrow-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"></path></svg></span>
+          <span>Laboratório <strong>OpenAI + n8n</strong></span>
+        </a>
+        <a class="guide-link" href="https://github.com/Kalebreus/API-Key-da-OpenAI-no-n8n#readme" target="_blank" rel="noopener noreferrer">Guia de estudo <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"></path></svg><span class="sr-only"> (abre em outra aba)</span></a>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="titulo">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>APRENDER, TESTAR, ENTENDER</p>
+            <h1 id="titulo">Da pergunta<br>à <em>resposta.</em></h1>
+            <p class="intro-description">Explore o caminho de uma pergunta até uma API. Comece pela demonstração e acompanhe cada resultado, sem preencher credenciais nesta página.</p>
+          </div>
+
+          <aside class="environment" aria-labelledby="ambiente-titulo">
+            <div class="environment-header">
+              <h2 id="ambiente-titulo">Seu ambiente</h2>
+              <span class="connection-dot" id="connection-dot" data-status="loading" aria-hidden="true"></span>
+            </div>
+            <p class="mode-badge" id="modo" data-mode="loading">Verificando modo…</p>
+            <p id="descricao-modo" class="mode-description">Conferindo a configuração do servidor antes de começar.</p>
+            <div class="model-row"><span>Modelo</span><code id="modelo">Aguardando configuração</code></div>
+            <button id="reconectar" class="reconnect-button" type="button" hidden>Tentar conexão novamente</button>
+          </aside>
+        </section>
+
+        <div class="workspace">
+          <section class="card question-card" aria-labelledby="pergunta-titulo">
+            <div class="card-heading">
+              <span class="step-number" aria-hidden="true">01</span>
+              <div><p class="section-label">ENTRADA</p><h2 id="pergunta-titulo">O que vamos explorar?</h2></div>
+            </div>
+
+            <form id="form-pergunta" aria-busy="false">
+              <div class="field-heading"><label for="pergunta">Sua pergunta</label><span class="shortcut" aria-hidden="true">Ctrl / ⌘ + Enter</span></div>
+              <textarea id="pergunta" name="pergunta" rows="6" maxlength="2000" required aria-describedby="pergunta-ajuda contador-caracteres" placeholder="Escreva uma pergunta para começar…">Explique em uma frase, em português, o que é uma API.</textarea>
+              <div class="field-details"><p id="pergunta-ajuda">Use um exemplo simples, sem dados pessoais ou segredos.</p><span id="contador-caracteres">0 / 2000</span></div>
+
+              <div class="suggestions" aria-label="Sugestões de perguntas">
+                <button type="button" class="suggestion" data-pergunta="Explique em uma frase, em português, o que é uma API.">O que é uma API?</button>
+                <button type="button" class="suggestion" data-pergunta="Explique para um iniciante para que serve uma API key.">Para que serve uma chave?</button>
+                <button type="button" class="suggestion" data-pergunta="Explique de forma simples como o n8n usa uma credencial para se conectar a uma API.">Como o n8n se conecta?</button>
+              </div>
+
+              <p class="cost-notice" id="aviso-custo" hidden>Modo OpenAI: enviar uma pergunta faz uma chamada real à API e pode consumir créditos ou gerar cobrança, conforme o modelo e o uso.</p>
+              <p class="error-message" id="erro" role="alert" hidden></p>
+              <div class="submit-row">
+                <button id="enviar" class="submit-button" type="submit" disabled><span id="enviar-texto">Enviar pergunta</span><span id="spinner" class="spinner" aria-hidden="true" hidden></span><span id="enviar-seta" aria-hidden="true"><svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"></path></svg></span></button>
+                <p id="estado-envio" class="request-status" role="status" aria-live="polite">Carregando configuração…</p>
+              </div>
+            </form>
+          </section>
+
+          <section class="card response-card" aria-labelledby="resposta-titulo" aria-busy="false" id="painel-resposta">
+            <div class="card-heading response-heading">
+              <span class="step-number" aria-hidden="true">02</span>
+              <div><p class="section-label">SAÍDA</p><h2 id="resposta-titulo" tabindex="-1">A resposta da aplicação</h2></div>
+            </div>
+            <div class="response-empty" id="resposta-vazia">
+              <span class="empty-mark" aria-hidden="true">{ }</span>
+              <h3 id="vazio-titulo">Um espaço para descobrir.</h3>
+              <p id="vazio-descricao">Envie sua pergunta e observe a resposta junto com a origem do resultado.</p>
+            </div>
+            <div id="resultado" hidden>
+              <p class="result-origin" id="origem-resposta"></p>
+              <p id="resposta" class="response-text"></p>
+              <p id="detalhe-resposta" class="response-detail"></p>
+            </div>
+            <p class="response-footnote">A demonstração é uma simulação. No modo OpenAI, confira informações importantes antes de utilizá-las.</p>
+          </section>
+        </div>
+
+        <section class="learning-notes" aria-labelledby="como-funciona-titulo">
+          <div class="learning-intro"><p class="section-label">POR TRÁS DO EXEMPLO</p><h2 id="como-funciona-titulo">Três peças.<br> Um caminho claro.</h2></div>
+          <article><span class="note-number" aria-hidden="true">A</span><h3>Você faz a pergunta</h3><p>A interface envia seu texto ao servidor deste projeto e apresenta o resultado.</p></article>
+          <article><span class="note-number" aria-hidden="true">B</span><h3>O modo define a origem</h3><p>A demonstração responde localmente. O modo OpenAI consulta o modelo configurado no servidor.</p></article>
+          <article><span class="note-number" aria-hidden="true">C</span><h3>A chave fica protegida</h3><p>Ela fica no servidor. No estudo com n8n, a autenticação é configurada na credencial própria do fluxo.</p></article>
+        </section>
+      </main>
+
+      <footer class="footer"><p>Um pequeno laboratório para um próximo passo.</p><span>Estudos de backend <span aria-hidden="true">·</span> Kalebreus</span></footer>
+      <noscript><p class="noscript-message">Ative o JavaScript para enviar perguntas. O guia de estudo continua disponível no link acima.</p></noscript>
+    </div>
+  </body>
+</html>

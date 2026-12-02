@@ -8,7 +8,7 @@ Comece pelo [README](./README.md), consulte o [roteiro do n8n](./ROTEIRO-N8N.md)
 
 Todos os nomes, mensagens e resultados apresentados aqui são fictícios ou descrições conceituais. Eles não comprovam que uma credencial real foi configurada, testada ou autorizada.
 
-Resolva com nomes simbólicos, como `OpenAI - estudos`, e justifique suas decisões. Estes exercícios podem ser feitos no papel; a prática online opcional está no [roteiro](./ROTEIRO-N8N.md). Mantenha segredos fora das respostas.
+Resolva com nomes simbólicos, como `OpenAI - estudos`, e justifique suas decisões. Estes exercícios podem ser feitos no papel. Para praticar com o projeto executável, siga [EXECUTAR.md](EXECUTAR.md) e acompanhe a configuração no [roteiro](./ROTEIRO-N8N.md). Mantenha segredos fora das respostas.
 
 Prefixo, comprimento e regex não comprovam que uma chave autentica, tem permissão, acessa um modelo ou dispõe de créditos. As telas e permissões também podem variar com a versão do n8n e com as configurações da conta.
 

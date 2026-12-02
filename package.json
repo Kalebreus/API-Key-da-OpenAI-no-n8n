@@ -1,0 +1,13 @@
+{
+  "name": "openai-no-n8n-laboratorio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Laboratório de API Key OpenAI com backend JavaScript, interface e workflows n8n.",
+  "engines": { "node": ">=22.9.0" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test test/*.test.js",
+    "check": "node --check server.js && node --check public/app.js"
+  }
+}

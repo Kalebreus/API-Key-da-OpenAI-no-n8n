@@ -1,0 +1,189 @@
+{
+  "id": "flowDemoOpenAi01",
+  "name": "OpenAI - demonstracao local",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "11111111-1111-4111-8111-000000000001",
+      "name": "Quando executar manualmente",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "11111111-1111-4111-8111-000000000010",
+              "name": "prompt",
+              "value": "Explique o que é uma API em uma frase curta, em português.",
+              "type": "string"
+            },
+            {
+              "id": "11111111-1111-4111-8111-000000000011",
+              "name": "modelo",
+              "value": "modelo-demonstracao",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "11111111-1111-4111-8111-000000000002",
+      "name": "Definir pedido",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "={{ $json.modelo }}",
+          "mode": "id"
+        },
+        "responses": {
+          "values": [
+            {
+              "type": "text",
+              "role": "user",
+              "content": "={{ $json.prompt }}"
+            }
+          ]
+        },
+        "simplify": false,
+        "hideTools": "hide",
+        "builtInTools": {},
+        "options": {
+          "store": false,
+          "maxTokens": 300
+        }
+      },
+      "id": "11111111-1111-4111-8111-000000000003",
+      "name": "OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        720,
+        320
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "credDemoOpenAi01",
+          "name": "OpenAI - demonstracao local"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "11111111-1111-4111-8111-000000000020",
+              "name": "texto",
+              "value": "={{ ($json.output || []).filter(item => item.type === 'message').flatMap(item => item.content || []).filter(item => item.type === 'output_text').map(item => item.text).join('\\n') }}",
+              "type": "string"
+            },
+            {
+              "id": "11111111-1111-4111-8111-000000000021",
+              "name": "modelo",
+              "value": "={{ $json.model }}",
+              "type": "string"
+            },
+            {
+              "id": "11111111-1111-4111-8111-000000000022",
+              "name": "simulacao",
+              "value": "={{ $json.simulacao === true }}",
+              "type": "boolean"
+            },
+            {
+              "id": "11111111-1111-4111-8111-000000000023",
+              "name": "idResposta",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "11111111-1111-4111-8111-000000000004",
+      "name": "Resultado",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Demonstração local — sem chamada à OpenAI\n\n1. Inicie o laboratório com `npm start` ou com o Docker Compose descrito em **EXECUTAR.md**.\n2. No nó **OpenAI**, selecione a credencial de demonstração.\n3. Base URL: `http://127.0.0.1:3000/v1` para n8n no host; `http://laboratorio:3000/v1` no Compose da aula. Use somente o valor fictício descrito no guia.\n4. Execute manualmente. O resultado deve trazer `simulacao: true`.\n\nEste arquivo é um template e não contém dados de credenciais. O ID de referência deve ser substituído pela credencial criada na sua instalação.",
+        "height": 300,
+        "width": 760,
+        "color": 4
+      },
+      "id": "11111111-1111-4111-8111-000000000005",
+      "name": "Como executar a demonstracao",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        -40
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Quando executar manualmente": {
+      "main": [
+        [
+          {
+            "node": "Definir pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Definir pedido": {
+      "main": [
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "main": [
+        [
+          {
+            "node": "Resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "11111111-2222-4222-8222-111111111111",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

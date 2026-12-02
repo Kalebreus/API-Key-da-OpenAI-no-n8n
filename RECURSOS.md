@@ -4,7 +4,7 @@
 
 **Fontes conferidas em 27/11/2026.** Esta é uma aula independente sobre obter uma **chave da API da OpenAI** para configurar uma credencial no n8n. O nome usado na aula faz referência ao ChatGPT, mas a chave pertence à plataforma de API da OpenAI.
 
-Este documento reúne referências para estudo. Não instala o n8n, não gera chaves, não configura contas e não executa chamadas à API.
+Este documento reúne referências para estudo. Para rodar o aplicativo e os workflows do repositório, siga [EXECUTAR.md](EXECUTAR.md).
 
 ## Documentação oficial
 
@@ -18,6 +18,7 @@ Este documento reúne referências para estudo. Não instala o n8n, não gera ch
 | OpenAI: [Best practices for API key safety](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety) | Inglês | Iniciante a intermediário | Orientações oficiais para manter o segredo fora de repositórios e aplicações públicas, acompanhar uso e substituir ou revogar chaves quando necessário. |
 | n8n: [OpenAI credentials](https://docs.n8n.io/integrations/builtin/credentials/openai/) | Inglês | Iniciante | Referência principal para preencher a credencial **OpenAI** com o campo **API Key** e conferir quando o **Organization ID** é necessário. |
 | n8n: [OpenAI node](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-langchain.openai/) | Inglês | Iniciante a intermediário | Mostra as operações disponíveis e a seleção de credenciais para integrar OpenAI a um workflow. A página também registra diferenças entre versões do node. |
+| n8n: [Instalação com Docker Compose](https://docs.n8n.io/deploy/host-n8n/install-options/install-using-docker-compose.md) | Inglês | Intermediário | Referência oficial para entender a instalação em contêineres. Para este laboratório local, use o `compose.yaml` e os passos de `EXECUTAR.md`. |
 | n8n: [OpenAI Chat Model](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatopenai/) | Inglês | Iniciante a intermediário | Complemento para aulas que usam um modelo conectado a um agente. Ajuda a distinguir esse subnode do node OpenAI e informa que a lista de modelos depende do acesso da conta. |
 
 As páginas públicas de documentação foram consultadas. Páginas privadas de contas, saldos, credenciais e pagamentos não foram acessadas.

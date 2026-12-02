@@ -1,10 +1,13 @@
 # Arquivos locais que podem conter segredos ou dados de execução.
 .env
 .env.*
+!.env.example
 .n8n/
 credentials*.json
 exports/
 *.log
+node_modules/
+coverage/
 
 # Esta lista não detecta chaves inseridas em arquivos permitidos.
 # Revise cada alteração antes de publicar.

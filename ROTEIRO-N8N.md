@@ -2,6 +2,8 @@
 
 [Voltar ao guia](README.md) · [Exercícios com soluções](EXERCICIOS.md) · [Fontes e vídeos](RECURSOS.md)
 
+**Projeto para praticar:** [EXECUTAR.md](EXECUTAR.md) mostra como iniciar a interface, executar o simulador e importar os workflows prontos. Este roteiro explica a configuração passo a passo, inclusive para montar o fluxo por conta própria.
+
 Este roteiro começa com a configuração da credencial e termina com um fluxo mínimo. Você pode estudar e desenhar tudo antes de criar uma chave. A execução com sua conta é uma etapa opcional que pode consumir créditos ou gerar cobrança de API.
 
 Os nomes abaixo foram conferidos na documentação em **27 de novembro de 2026**. A posição dos botões pode variar conforme a versão, o idioma e as permissões da sua conta. O roteiro usa o nó **OpenAI**, sem precisar de um AI Agent.
@@ -100,4 +102,4 @@ Copie o [modelo de registro](MODELO-DE-REGISTRO.md) e escreva o que montou, o qu
 
 Depois resolva os [seis exercícios e o desafio](EXERCICIOS.md). O objetivo é conseguir explicar por que cada configuração existe, além de reconhecer os botões.
 
-**Verificação deste material:** etapas comparadas com documentação pública. A criação de chave, a conexão do n8n e a geração com uma conta real não foram executadas na preparação desta aula.
+**Verificação:** consulte [VALIDACAO.md](VALIDACAO.md) para os testes executados do aplicativo e dos workflows. A conexão com uma conta real da OpenAI não foi usada nos testes.
